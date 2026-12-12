@@ -115,22 +115,6 @@ SELECT mes_origen, COUNT(*) FROM viajes_taxi GROUP BY mes_origen ORDER BY mes_or
 
 _(cuántas filas viste por mes)_
 
-## Durante el ConcepTest
-
-Pregunta: si Terraform ya creó los tres contenedores y alguien detiene `pg-database` manualmente con `docker stop`, ¿qué muestra `terraform plan` al correrlo después?
-
-**Tu voto, antes de discutir en pareja** (A, B, C o D):
-
-_(tu voto)_
-
-**Tu razonamiento:**
-
-_(tu respuesta)_
-
-**Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
-
-_(tu respuesta)_
-
 ## Paso 3: el mismo resultado con Terraform
 
 Antes de escribir nada, apaga y borra por completo lo que Compose creó, para que Terraform parta de cero:

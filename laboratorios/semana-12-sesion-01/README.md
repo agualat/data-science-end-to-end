@@ -68,20 +68,6 @@ Para trazabilidad: si una tarifa resulta absurda o el modelo se reentrena, se pu
 
 Versión del modelo: `c75c7248502c`. Tarifa más baja: 4.67 USD; más alta: 70.26 USD. Los 4 viajes sin pasajeros sí recibieron tarifa: 90023 → 33.94, 90024 → 29.88, 90025 → 25.80 y 90048 → 17.58 (coherentes con su distancia). Los 2 sin método de pago también: 90044 → 60.79 y 90050 → 29.59.
 
-## Durante el ConcepTest
-
-**Tu voto, antes de discutir en pareja** (A, B, C o D):
-
-_(tu voto)_
-
-**Tu razonamiento:**
-
-_(tu respuesta)_
-
-**Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
-
-_(tu respuesta)_
-
 ## Ejercicio 2: la cola de revisión de fraude
 
 Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). Cada madrugada, [`puntuar_pagos.py`](./starter/ejercicio2/puntuar_pagos.py) calcula la probabilidad de fraude de los 300 pagos de ayer ([`pagos_ayer.csv`](./starter/ejercicio2/pagos_ayer.csv)) con el gradient boosting de la Semana 11, y arma la cola de revisión manual con los pagos que alcanzan el umbral de 0.10 que elegiste ese día. Mismo esqueleto del Ejercicio 1: los pasos 1 a 3 tienen `TODO`; el paso 4 (la cola) y el paso 5 (las pruebas de [`test_puntuar_pagos.py`](./starter/ejercicio2/test_puntuar_pagos.py)) solo tienen un comentario que dice qué hacer. Primero `python entrenar_fraude.py`; después resuelve y corre `python comprobar.py` hasta que los cinco pasos digan `OK`.

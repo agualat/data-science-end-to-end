@@ -56,20 +56,6 @@ _(tu respuesta)_
 
 _(anota la tarifa por kilómetro en cada grupo y las dos distancias del Paso 5)_
 
-## Durante el ConcepTest
-
-**Tu voto, antes de discutir en pareja** (A, B, C o D):
-
-_(tu voto)_
-
-**Tu razonamiento:**
-
-_(tu respuesta)_
-
-**Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
-
-_(tu respuesta)_
-
 ## Ejercicio 2: zona, codificación y disponibilidad
 
 Solo o en pareja. Notebook: [`starter/ejercicio2_features_zona.ipynb`](./starter/ejercicio2_features_zona.ipynb), sobre el mismo `viajes_taxi.csv`. Completa los 4 `TODO`. La última celda imprime una comprobación por TODO: complétalos hasta que todas digan `OK`.

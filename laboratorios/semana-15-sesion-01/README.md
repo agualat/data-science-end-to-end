@@ -48,20 +48,6 @@ No: un 4.4% del total puede esconder zonas mucho peores. Esperaba que estuviera 
 
 Ese día el servicio deja de usar el modelo y pasa a la alternativa acordada (la línea base o una regla simple con la tarifa del taxímetro), se avisa a producto, operaciones y atención al cliente, se registra la decisión con los números que la dispararon, y el modelo no vuelve hasta que una versión reentrenada con viajes posteriores al 16 de noviembre pase la validación. El pasajero deja de ver el estimado del modelo: ve el de la regla de respaldo, o un rango con el aviso de que la tarifa final la marca el taxímetro.
 
-## Durante el ConcepTest
-
-**Tu voto, antes de discutir en pareja** (A, B, C o D):
-
-_(tu voto)_
-
-**Tu razonamiento:**
-
-_(tu respuesta)_
-
-**Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
-
-_(tu respuesta)_
-
 ## Ejercicio 2: el criterio del fraude
 
 Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). Los pagos de noviembre de la Semana 13, con un archivo nuevo, [`tarjetas.csv`](./starter/ejercicio2/tarjetas.csv), que dice si cada tarjeta es nacional o extranjera. Hoy es 14 de diciembre. [`criterio_fraude.py`](./starter/ejercicio2/criterio_fraude.py) tiene los mismos pasos del Ejercicio 1, con el recall en vez del MAE, el costo semanal de la Semana 14 en vez de los pasajeros que pagan de más, y el origen de la tarjeta en vez de la zona. Los pasos 1 a 3 tienen `TODO`. Los pasos 4 (la decisión) y 5 (nuevo: las semanas que todavía no se pueden juzgar) solo tienen un comentario. Resuelve y corre `python comprobar.py` hasta que los cinco pasos digan `OK`; después, `python criterio_fraude.py`.

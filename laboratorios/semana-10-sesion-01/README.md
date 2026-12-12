@@ -57,20 +57,6 @@ Al limitar la profundidad, la brecha se reduce (sube el error de entrenamiento y
 
 El árbol sin límite memorizó el entrenamiento (0.003) y tiene la peor prueba de los modelos que aprenden. Limitarlo a profundidad 8 fue lo que más ayudó: la brecha bajó de 1.72 a 0.27 y quedó como el mejor en prueba. El bosque redujo mucho el error de prueba del árbol sin límite, pero sigue con una brecha de 0.83 porque sus árboles no tienen límite; en este dataset, donde la distancia explica casi todo, el árbol podado le gana por poco.
 
-## Durante el ConcepTest
-
-**Tu voto, antes de discutir en pareja** (A, B, C o D):
-
-_(se completa en clase)_
-
-**Tu razonamiento:**
-
-_(se completa en clase)_
-
-**Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
-
-_(se completa en clase)_
-
 ## Ejercicio 2: regularizar una regresión que se sobreajusta
 
 Solo o en pareja. Notebook: [`starter/ejercicio2_regularizacion.ipynb`](./starter/ejercicio2_regularizacion.ipynb), sobre el mismo `viajes_features.csv` y con la misma preparación importada. Mismo esqueleto del Ejercicio 1; `evaluar` acepta además `grado_interacciones=3`, que agrega como columnas todos los productos entre columnas hasta grado 3. Los pasos 1 a 3 tienen `TODO`; los pasos 4 y 5 solo tienen la comprobación. Complétalos hasta que todas digan `OK`.

@@ -61,20 +61,6 @@ Falla `test_cada_prediccion_dice_que_version_la_calculo`, porque la respuesta de
 
 Viaje de Midtown a JFK Airport (26.4 km, 2 pasajeros, tarjeta, 5/11 a las 08:30): con la red de 8 neuronas (versión 5 en mi registro), 69.98 dólares y `version_modelo: "5"`; con la de 64 (versión 4, después de reiniciar), 70.07 dólares y `version_modelo: "4"`.
 
-## Durante el ConcepTest
-
-**Tu voto, antes de discutir en pareja** (A, B, C o D):
-
-_(tu voto)_
-
-**Tu razonamiento:**
-
-_(tu respuesta)_
-
-**Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
-
-_(tu respuesta)_
-
 ## Ejercicio 2: el ciclo de vida del modelo de fraude
 
 Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). El equipo de fraude entrena modelos candidatos cada tanto, y quiere una regla: una versión llega a `produccion` solo si detecta más fraudes (mayor recall al umbral de 0.10) que la que está ahí. [`ciclo_fraude.py`](./starter/ejercicio2/ciclo_fraude.py) entrena tres candidatos, registra cada uno y decide si lo promueve. Los pasos 1 a 3 tienen `TODO`: registrar una versión con sus métricas, leer la métrica de una versión y averiguar qué versión está en producción. Los pasos 4 (decidir y mover el alias) y 5 (etiquetar la versión con el resultado) solo tienen un comentario. Resuelve y corre `python comprobar.py` hasta que los cinco pasos digan `OK`; después, `python ciclo_fraude.py`.

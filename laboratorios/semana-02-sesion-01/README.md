@@ -50,20 +50,6 @@ _(tu respuesta)_
 
 _(anota aquí la predicción, los datos, la métrica de éxito y el umbral de decisión, mientras se revisan en clase)_
 
-## Durante el ConcepTest
-
-**Tu voto** (A, B o C):
-
-_(tu voto)_
-
-**Tu razonamiento:**
-
-_(tu respuesta)_
-
-**Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
-
-_(tu respuesta)_
-
 ## Ejercicio 3: tu propio proyecto
 
 Usa exactamente el mismo formato de los Ejercicios 1 y 2, aplicado a tu proyecto. No hay una respuesta ya construida esta vez: defiende tu elección de umbral con una razón de negocio concreta.

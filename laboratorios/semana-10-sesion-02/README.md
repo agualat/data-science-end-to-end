@@ -60,20 +60,6 @@ Espero que use sobre todo `distancia_km` (la tarifa es básicamente banderazo + 
 - TODO 2: la red aprendió **1729** parámetros.
 - TODO 3: las 3 columnas más importantes del ensamblaje son `distancia_km` (0.9824), `es_tarifa_fija` (0.0120) y `es_hora_pico` (0.0028). La distancia explica el 98 % de las decisiones.
 
-## Durante el ConcepTest
-
-**Tu voto, antes de discutir en pareja** (A, B, C o D):
-
-_(se completa en clase)_
-
-**Tu razonamiento:**
-
-_(se completa en clase)_
-
-**Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
-
-_(se completa en clase)_
-
 ## Ejercicio 2: tres soluciones sobre los mismos 20 viajes
 
 Solo o en pareja. Notebook: [`starter/ejercicio2_tres_soluciones.ipynb`](./starter/ejercicio2_tres_soluciones.ipynb), sobre el mismo `viajes_features.csv`. Los pasos 1 a 3 tienen `TODO`; los pasos 4 y 5 solo tienen la comprobación.

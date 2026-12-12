@@ -66,20 +66,6 @@ _(tu respuesta)_
 
 _(anota aquí qué hizo Zillow en cada fase y en cuál se originó la falla, mientras se revisa en clase)_
 
-## Durante el ConcepTest
-
-**Tu voto** (A, B, C o D):
-
-_(tu voto)_
-
-**Tu razonamiento:**
-
-_(tu respuesta)_
-
-**Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
-
-_(tu respuesta)_
-
 ## Ejercicio 3: mapear un caso al ciclo de vida
 
 En pareja. Cada pareja recibe uno de estos tres casos:
