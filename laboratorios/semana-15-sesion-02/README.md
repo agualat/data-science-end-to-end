@@ -91,7 +91,7 @@ python registrar.py
 
 - [x] TODO 6: las corridas quedan ordenadas por `metrics.costo_validacion`.
 - [x] TODO 7: la versión nueva tiene el alias `produccion`.
-- [ ] Vi la versión, su etiqueta `umbral` y su corrida en la pestaña **Models** de MLflow.
+- [x] Vi la versión, su etiqueta `umbral` y su corrida en la pestaña **Models** de MLflow.
 - [x] `comprobar.py` dice `Etapa 3: OK`.
 
 **Respuesta 4:** en MLflow, el experimento tiene también las corridas con costo 0. ¿Por qué `registrar.py` no eligió una de ellas? Si alguien pregunta dentro de un mes con qué columnas se entrenó el modelo de `produccion`, ¿dónde lo ves?
