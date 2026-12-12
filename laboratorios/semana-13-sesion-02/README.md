@@ -101,11 +101,11 @@ Una tabla con cada métrica que vigilas: si es de sistema o de modelo, de dónde
 
 **¿Cuánto tarda en llegar la verdad en tu proyecto, y qué métrica te avisa mientras tanto?**
 
-_(tu respuesta)_
+30 días: el target dice si el SSD falla en los 30 días siguientes, así que la predicción de hoy se juzga dentro de un mes, y los lotes simulados liberan sus targets a fin del lote más 30 días. Mientras tanto avisan la calidad de las entradas, el PSI (sobre todo el PSI residual de la edad, el único calibrado) y la tasa de alertas comparada con el presupuesto de CV de 2,55 alertas por 1.000 SSD-mes.
 
 **¿Qué falla de tu modelo no vería ninguna de tus métricas de sistema?**
 
-_(tu respuesta)_
+Que deje pasar las fallas. La API puede responder 200 en milisegundos con un score para cada disco mientras el recall por evento baja; de hecho, en noviembre fue de 4,24 %. Tampoco verían que las alertas se concentren en los discos viejos y dejen sin ticket a los jóvenes.
 
 ## Antes de la próxima sesión
 

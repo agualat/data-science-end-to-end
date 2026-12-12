@@ -98,11 +98,11 @@ Puedes armar las dos diapositivas en lo que prefieras (Google Slides, PowerPoint
 
 **¿Qué número de tu proyecto usaste en la versión ejecutiva que no aparece en la técnica? ¿De dónde salió?**
 
-_(tu respuesta)_
+Ninguno nuevo: los mismos números de la técnica, traducidos. El recall de 4,24 % pasó a "anticipa 4 de cada 100 fallas", la precisión de 11,86 % a "12 de cada 100 alertas terminan en falla", y k=20 a "una falla no anticipada cuesta 20 veces una revisión inútil". Salen de la prueba completa de noviembre de 2019 (notebook 08 y `docs/evidencia/etica_y_negocio.md` del PSet 4).
 
 **¿Qué limitación dejaste en las dos versiones, y cómo la dijiste en cada una?**
 
-_(tu respuesta)_
+Que el sistema anticipa muy pocas fallas. En la técnica, como "recall por evento 4,24 %" junto a los costos supuestos y las features sin calibrar; en la ejecutiva, como "anticipa 4 de cada 100 fallas" en el título y "no detecta la mayoría de las fallas ni reemplaza el monitoreo actual".
 
 ## Antes de la próxima sesión
 
@@ -110,4 +110,4 @@ _(tu respuesta)_
 
 Hoy escribiste "qué no hace el modelo" en una diapositiva. Ahora imagina que sí lo hace mal: ¿bajo qué condición apagarías el modelo de tu proyecto, y quién tendría que enterarse?
 
-_(tu respuesta)_
+Si durante dos prefijos maduros seguidos, con al menos 20 eventos cada uno y con el modelo ya reentrenado, cuesta más que la regla de respaldo R_198, o si falta la edad del disco en más de 5 % de las filas durante dos lotes. Lo activa SRE con `FORCE_FALLBACK`, y se enteran el equipo de datos, operaciones de almacenamiento y quien consume los tickets.

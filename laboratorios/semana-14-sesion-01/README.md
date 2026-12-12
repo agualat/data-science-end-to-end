@@ -107,11 +107,11 @@ Agrega la sección **Deriva**: la tabla de la simulación, el umbral elegido y p
 
 **En tu proyecto, ¿qué deriva de datos es la más probable, y empeoraría tu modelo? ¿Y qué deriva conceptual?**
 
-_(tu respuesta)_
+De datos: el envejecimiento de la flota. La edad crece con el calendario y en noviembre el 63 % de los discos ya superaba la edad máxima del entrenamiento; también los contadores acumulados (R_9 horas encendido, R_173 desgaste) y los huecos de cobertura de telemetría. Puede empeorar el modelo, porque los discos viejos quedan fuera de lo que vio al entrenar. Conceptual: un cambio de firmware, de carga de trabajo o de cómo se registra un reemplazo, que cambie qué telemetría anuncia una falla sin que las entradas cambien.
 
 **Si tu alerta de deriva se enciende y tu métrica de desempeño no cambia, ¿qué haces?**
 
-_(tu respuesta)_
+Reviso la fuente y la calidad de los datos antes de tocar el modelo: si es un hueco de cobertura o un contador que crece con el tiempo, se corrige o se marca como calidad de datos, sin reentrenar. Si la deriva es real, sigo vigilando el costo y el recall por evento en los prefijos maduros, porque el desempeño se conoce 30 días después y con menos de 20 eventos todavía no dice nada. En el proyecto, el PSI solo abre un diagnóstico de entradas y por sí solo no puede pedir reentrenamiento.
 
 ## Antes de la próxima sesión
 

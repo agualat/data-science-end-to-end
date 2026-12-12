@@ -26,7 +26,7 @@ No. "Obsoleto" y "deja de cumplir una norma" son razones, no reglas que se pueda
 
 La sesión pasada te pregunté bajo qué condición apagarías el modelo de tu proyecto, y quién tendría que enterarse. Escribe tu respuesta de entonces, o la de hoy si cambió.
 
-_(tu respuesta)_
+La misma: se apaga si cuesta más que la regla R_198 durante dos prefijos maduros seguidos (≥20 eventos, con el modelo reentrenado en servicio), o si falta la edad en más de 5 % de las filas durante dos lotes. Lo que agregué hoy: decirlo con la métrica, el umbral y los períodos de `etica.yml`, y que SRE es quien conmuta, mientras el equipo de datos, operaciones de almacenamiento y quien consume los tickets se enteran.
 
 ## Ejercicio 1: el criterio de la tarifa, en código
 
@@ -83,11 +83,11 @@ Usa tu proyecto en [`psets/proyecto/`](../../psets/README.md). Esta vez no hay p
 
 **¿Qué condición de tu criterio se hubiera cumplido ya, con los datos de tu monitoreo de las Semanas 13 y 14?**
 
-_(tu respuesta)_
+La de deriva de la edad: en el lote 5 alterado el PSI residual fue 0,685, sobre el umbral de 0,25, y pide revisar. El recall de noviembre, 4,24 %, está bajo el 5 % de la condición de recall, y en la cohorte de 2.048 SSD el modelo costó 1,87 más que no actuar, pero ninguna de las dos se cumple formalmente: los prefijos tuvieron 8 a 10 eventos, menos que los 20 exigidos, y no hay tres prefijos seguidos.
 
 **¿En qué grupo de tus datos el error del modelo perjudica más, y por qué ese y no otro?**
 
-_(tu respuesta)_
+En los discos jóvenes (hasta 221 días y de 222 a 468). En la muestra de 32 SSD, el modelo alertó solo en los de más de 468 días, así que una falla temprana queda sin ticket, y la interrupción la sufren los usuarios de esos discos, que no saben que existe el modelo y no pueden reclamarle. Lo elijo antes que otros grupos porque la edad es la feature que más deriva con el tiempo y la que el proyecto ya audita por grupo, pero con 1, 1 y 14 eventos todavía no se puede afirmar la diferencia.
 
 ## Antes de la próxima sesión
 

@@ -105,11 +105,11 @@ Agrega la sección **Versionado y registro**: cómo se llama tu modelo en el reg
 
 **¿Con qué criterio decides que una versión nueva de tu modelo pasa a producción? ¿Quién lo decide en tu proyecto, y dónde queda registrada la decisión?**
 
-_(tu respuesta)_
+Pasa a `champion` solo si, en la misma ventana madura y con k=20 fijado antes, su costo por 1.000 SSD-mes mejora al del champion en más que la desviación pareada del costo entre los cuatro pliegues de la CV, con el mismo contrato de 419 features y el mismo presupuesto de alertas. Lo propone el equipo de datos y lo firma SRE en la pausa de dictamen del flujo de Kestra. Queda en `decision.json` del ciclo, en las etiquetas de la versión en MLflow y en el diario del coordinador. El reentrenamiento del 7 de diciembre (v7) mejoró 9,10 con un margen de 64,48, así que el champion siguió en v5.
 
 **Si tu servicio corre en un contenedor sin acceso al servidor de MLflow, ¿cómo sabe qué versión está sirviendo?**
 
-_(tu respuesta)_
+Por el artefacto que carga: en CI y sin red usa el fixture exportado en `tests/fixtures/`, que guarda su versión y su run de procedencia, y cada respuesta, `/modelo` y `/salud` los devuelven. Si el registro no responde al arrancar, no inventa predicciones: responde 503. Si cae después, sigue con la versión en memoria y marca `recarga_fallida`.
 
 ## Antes de la próxima sesión
 
