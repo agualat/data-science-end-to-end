@@ -31,7 +31,7 @@ def reservas_de_la_semana(lunes):
     # TODO 8: la consulta. Las fechas en texto 'AAAA-MM-DD' se comparan
     # directo con arrival_date.
     reservas = con.execute(
-        "SELECT * FROM reservas_modelo WHERE arrival_date BETWEEN ? AND ? ORDER BY arrival_date, id_reserva",
+        "SELECT * FROM reservas_modelo WHERE arrival_date BETWEEN CAST(? AS DATE) AND CAST(? AS DATE) ORDER BY arrival_date, id_reserva",
         [lunes, domingo],
     ).df()
     con.close()

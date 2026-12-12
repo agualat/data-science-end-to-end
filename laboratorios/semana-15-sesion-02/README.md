@@ -79,7 +79,7 @@ python entrenar.py
 
 **Respuesta 3 (después del TODO 5):** ¿qué modelo gana, con qué umbral y qué costo? ¿Cuánto ahorra, en euros y en porcentaje, frente a no sobrevender nunca?
 
-Gana el bosque aleatorio, con umbral 0.45 y un costo de 422 400 euros en validación (la línea base: 444 600 con umbral 0.55). Frente a no sobrevender nunca (673 600 euros), ahorra 251 200 euros, un 37.3%.
+Gana el bosque aleatorio, con umbral 0.5 y un costo de 421 900 euros en validación (la línea base: 444 200 con umbral 0.55). Frente a no sobrevender nunca (673 600 euros), ahorra 251 700 euros, un 37.4%.
 
 ## Etapa 3: registrar
 
@@ -114,7 +114,7 @@ pytest -v
 
 **Respuesta 5:** ¿cuántas llegadas tiene la semana del 7 de agosto y cuántas se sobrevenden? Esta decisión se toma en lote, el lunes. ¿Qué tendría que pasar en el hotel para que hiciera falta puntuar cada reserva en línea, al momento de hacerla?
 
-La semana del 7 de agosto tiene 1089 llegadas, y el modelo marca 260 para sobrevender (24%). Haría falta puntuar en línea si la decisión se tomara al momento de reservar: por ejemplo, pedir un depósito o cambiar el precio a las reservas con alta probabilidad de cancelar, o si muchas reservas se hicieran después del lunes para llegar esa misma semana, cuando el lote ya corrió.
+La semana del 7 de agosto tiene 1089 llegadas, y el modelo marca 236 para sobrevender (22%). Haría falta puntuar en línea si la decisión se tomara al momento de reservar: por ejemplo, pedir un depósito o cambiar el precio a las reservas con alta probabilidad de cancelar, o si muchas reservas se hicieran después del lunes para llegar esa misma semana, cuando el lote ya corrió.
 
 **Respuesta 6 (TODO 10):** antes de escribir los `assert`, ¿qué decía `pytest` de `test_sobrevender_sigue_al_umbral`? ¿Por qué eso no prueba nada?
 
@@ -135,7 +135,7 @@ python monitorear.py
 
 **Respuesta 7:** ¿qué meses dicen `ajustar`, y por cuál de las dos condiciones cada uno? ¿Algún mes dice `retirar`? ¿Qué significa eso en euros?
 
-Julio y agosto dicen `ajustar`. Julio, por las dos condiciones: PSI de `lead_time` de 0.308 (más que 0.25) y recall de 0.508 (menos que 0.85 × 0.6155 = 0.523). Agosto, solo por el recall (0.471; su PSI es 0.227). Ningún mes dice `retirar`: el modelo siempre costó menos que no usarlo. En los cuatro meses costó 609 000 euros contra 899 800 sin modelo, un ahorro de 290 800, pero el ahorro se achica: 125 700 euros en mayo (46%), 33 000 en julio (17%) y 32 900 en agosto (18%).
+Julio y agosto dicen `ajustar`. Julio, por las dos condiciones: PSI de `lead_time` de 0.308 (más que 0.25) y recall de 0.473 (menos que 0.85 × 0.5806 = 0.494). Agosto, solo por el recall (0.436; su PSI es 0.227). Ningún mes dice `retirar`: el modelo siempre costó menos que no usarlo. En los cuatro meses costó 625 700 euros contra 899 800 sin modelo, un ahorro de 274 100, pero el ahorro se achica: 116 900 euros en mayo (42%), 30 600 en julio (15%) y 34 200 en agosto (19%).
 
 **Respuesta 8:** el PSI compara cada mes contra todo el entrenamiento, que incluye eneros y febreros. ¿El PSI de julio mide deriva, o mide el verano? ¿Contra qué referencia compararías julio de 2017?
 
@@ -143,7 +143,7 @@ Mide sobre todo el verano: en verano se reserva con más anticipación (la media
 
 **Respuesta 9:** ¿qué meses salen para revisar? De cada 100 huéspedes de Portugal que llegaron en julio, ¿a cuántos se reubicó? ¿Y del resto? `country` es una columna del modelo: ¿la dejarías? ¿Qué necesitas saber para decidirlo, y quién decide?
 
-Julio y agosto. De cada 100 huéspedes de Portugal que llegaron en julio, se reubicó a unos 16 (16.4%); del resto, a unos 9 (8.9%). En agosto, 14.6 contra 6.6. No dejaría `country` sin revisarlo: antes necesito saber si la diferencia viene del país o de algo que se le parece (segmento, canal, grupos, tipo de depósito), cuánto sube el costo si la quito, y si usar la nacionalidad es aceptable legalmente. Lo decide la gerencia de ingresos con legal o cumplimiento, no el equipo de datos solo, porque el costo lo pagan los huéspedes portugueses reubicados.
+Julio y agosto. De cada 100 huéspedes de Portugal que llegaron en julio, se reubicó a unos 13 (12.6%); del resto, a unos 9 (8.8%). En agosto, 9.6 contra 6.5. No dejaría `country` sin revisarlo: antes necesito saber si la diferencia viene del país o de algo que se le parece (segmento, canal, grupos, tipo de depósito), cuánto sube el costo si la quito, y si usar la nacionalidad es aceptable legalmente. Lo decide la gerencia de ingresos con legal o cumplimiento, no el equipo de datos solo, porque el costo lo pagan los huéspedes portugueses reubicados.
 
 ## Etapa 6: comunicar
 
@@ -151,19 +151,19 @@ Con los números de `monitoreo.csv` y `reubicados.csv`, escribe lo que le diría
 
 **El título (la conclusión, en una oración):**
 
-El modelo ahorró 290 800 euros de mayo a agosto, pero desde julio ahorra la cuarta parte que en mayo y reubica casi el doble de huéspedes portugueses: hay que actualizarlo.
+El modelo ahorró 274 100 euros de mayo a agosto, pero desde julio ahorra la cuarta parte que en mayo y reubica a los huéspedes portugueses una vez y media más que al resto: hay que actualizarlo.
 
 **El número que la sostiene, en euros, con su supuesto:**
 
-290 800 euros ahorrados en cuatro meses: con el modelo, los errores costaron 609 000 euros; sin sobrevender nada, 899 800. Supone que reubicar a un huésped cuesta 200 euros y que una habitación vacía cuesta 100. En julio y agosto el ahorro bajó a unos 33 000 euros por mes, contra 125 700 en mayo.
+274 100 euros ahorrados en cuatro meses: con el modelo, los errores costaron 625 700 euros; sin sobrevender nada, 899 800. Supone que reubicar a un huésped cuesta 200 euros y que una habitación vacía cuesta 100. En julio y agosto el ahorro bajó a unos 31 000 y 34 000 euros por mes, contra 116 900 en mayo.
 
 **La limitación que tienen que conocer:**
 
-Esos costos son supuestos, no la contabilidad del hotel; el modelo aprendió con reservas hasta 2016 y detecta cada vez menos cancelaciones (de 63 a 47 de cada 100); y un mes se puede juzgar recién cuando termina. Además, en julio y agosto reubicó a 15 de cada 100 huéspedes de Portugal que llegaron, contra 7 a 9 del resto.
+Esos costos son supuestos, no la contabilidad del hotel; el modelo aprendió con reservas hasta 2016 y detecta cada vez menos cancelaciones (de 59 a 44 de cada 100); y un mes se puede juzgar recién cuando termina. Además, en julio y agosto reubicó a 10 a 13 de cada 100 huéspedes de Portugal que llegaron, contra 6 a 9 del resto.
 
 **El pedido (qué decisión necesitas de ellos):**
 
-Que aprueben reentrenar el modelo con las reservas hasta agosto de 2017 y que decidan, con legal, si el modelo puede usar el país del huésped. Mientras tanto, recomendamos seguir usándolo: aun en su peor mes ahorró unos 33 000 euros.
+Que aprueben reentrenar el modelo con las reservas hasta agosto de 2017 y que decidan, con legal, si el modelo puede usar el país del huésped. Mientras tanto, recomendamos seguir usándolo: aun en su peor mes ahorró unos 30 000 euros.
 
 ## Checklist final
 
@@ -174,4 +174,4 @@ Que aprueben reentrenar el modelo con las reservas hasta agosto de 2017 y que de
 
 **Si terminas antes:** agrega `assigned_room_type` a `CATEGORICAS`, vuelve a correr `entrenar.py` y compara el costo. ¿Cuándo se conoce el tipo de habitación asignada? ¿La usarías para puntuar la semana?
 
-Con `assigned_room_type`, el bosque cuesta 419 900 euros en validación, solo 2500 menos. El tipo de habitación asignada se conoce recién en el check-in, cuando el huésped llega: entre las reservas canceladas, solo un 2.5% tiene una habitación asignada distinta de la reservada, contra un 16.9% de las que llegaron. Es otra filtración, más chica que `reservation_status`, y no la usaría para puntuar la semana.
+Con `assigned_room_type`, el bosque cuesta 419 200 euros en validación (umbral 0.45), solo 2700 menos. El tipo de habitación asignada se conoce recién en el check-in, cuando el huésped llega: entre las reservas canceladas, solo un 2.5% tiene una habitación asignada distinta de la reservada, contra un 16.9% de las que llegaron. Es otra filtración, más chica que `reservation_status`, y no la usaría para puntuar la semana.

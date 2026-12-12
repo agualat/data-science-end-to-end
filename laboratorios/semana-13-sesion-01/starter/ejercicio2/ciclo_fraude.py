@@ -86,17 +86,17 @@ def promover_si_mejora(version):
     # alias con set_registered_model_alias.
     mejora = actual is None or metrica_de(version, "recall") > metrica_de(actual, "recall")
     if mejora:
-        cliente.set_registered_model_alias(NOMBRE, ALIAS, version)
+        cliente.set_registered_model_alias(NOMBRE, ALIAS, str(version))
 
     # Etiqueta la version (set_model_version_tag) con la clave "validacion"
     # y el valor "aprobada" o "rechazada", y con la clave "comparada_con"
     # y el numero de la version de produccion contra la que se comparo, o
     # "ninguna".
     cliente.set_model_version_tag(
-        NOMBRE, version, "validacion", "aprobada" if mejora else "rechazada"
+        NOMBRE, str(version), "validacion", "aprobada" if mejora else "rechazada"
     )
     cliente.set_model_version_tag(
-        NOMBRE, version, "comparada_con", str(actual) if actual is not None else "ninguna"
+        NOMBRE, str(version), "comparada_con", str(actual) if actual is not None else "ninguna"
     )
     return mejora
 

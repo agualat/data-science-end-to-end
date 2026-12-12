@@ -47,11 +47,11 @@ pytest -v
 
 **Respuesta 2 (TODO 1):** registra dos versiones, una con 64 neuronas y otra con 8. Antes de correr `versiones.py`, ¿cuántas versiones esperas ver, y qué pasó con la primera cuando registraste la segunda?
 
-Esperaba dos versiones, y salieron dos: la versión 1 (64 neuronas, MAE 1.1695) y la versión 2 (8 neuronas, MAE 1.1877), las dos sin alias. La primera no cambió: registrar la segunda crea un número nuevo y no reemplaza a ninguna.
+Esperaba dos versiones nuevas, y salieron dos. Mi registro ya tenía tres versiones de pruebas anteriores (redes de 100 neuronas), así que quedaron como la versión 4 (64 neuronas, MAE 1.1695) y la versión 5 (8 neuronas, MAE 1.1877), las dos sin alias. La primera no cambió: registrar la segunda crea un número nuevo y no reemplaza a ninguna.
 
 **Respuesta 3 (TODO 2 y 3):** pon `produccion` en la versión 2 y levanta el servicio (`uvicorn servicio:app --port 8000`). ¿Qué versión dice `/salud`? Ahora mueve el alias a la versión 1 sin reiniciar uvicorn: ¿qué versión responde el servicio? ¿Y después de reiniciarlo?
 
-Con `produccion` en la 2, `/salud` dice `version_modelo: 2`. Al mover el alias a la 1 sin reiniciar, el servicio sigue respondiendo con la 2 (69.98 dólares): lee el alias una sola vez, al arrancar, y se queda con el modelo que cargó. Después de reiniciarlo responde la versión 1 (70.07 dólares).
+En mi registro, la red de 8 neuronas es la versión 5 y la de 64, la 4. Con `produccion` en la 5, `/salud` dice `version_modelo: "5"`. Al mover el alias a la 4 sin reiniciar, el servicio sigue respondiendo con la 5 (69.98 dólares): lee el alias una sola vez, al arrancar, y se queda con el modelo que cargó. Después de reiniciarlo responde la versión 4 (70.07 dólares).
 
 **Respuesta 4 (TODO 4):** las pruebas usan un modelo de prueba y una versión inventada, `"7"`, sin servidor de MLflow. ¿Qué prueba falla antes del `TODO 4`, y qué comprueba que el `/salud` no comprobaba?
 
@@ -59,7 +59,7 @@ Falla `test_cada_prediccion_dice_que_version_la_calculo`, porque la respuesta de
 
 **Lo que respondió el servicio:**
 
-Viaje de Midtown a JFK Airport (26.4 km, 2 pasajeros, tarjeta, 5/11 a las 08:30): con la versión 2, 69.98 dólares y `version_modelo: 2`; con la versión 1 (después de reiniciar), 70.07 dólares y `version_modelo: 1`.
+Viaje de Midtown a JFK Airport (26.4 km, 2 pasajeros, tarjeta, 5/11 a las 08:30): con la red de 8 neuronas (versión 5 en mi registro), 69.98 dólares y `version_modelo: "5"`; con la de 64 (versión 4, después de reiniciar), 70.07 dólares y `version_modelo: "4"`.
 
 ## Durante el ConcepTest
 
@@ -81,7 +81,7 @@ Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). El eq
 
 **Respuesta 1:** ¿qué versión quedó en producción, y por qué no la última que se registró?
 
-Quedó la versión 2, el gradient boosting (recall 0.661). La última, la 3 (logística muy regularizada), tuvo recall 0.102, menor que el de la 2, y la regla solo promueve una versión si detecta más fraudes que la que está en producción, no por ser la más nueva.
+Quedó el gradient boosting (recall 0.661), que en mi registro es la versión 4: las versiones 1 y 2 son de dos corridas que fallaron antes de corregir el tipo de la versión. La última, la 5 (logística muy regularizada), tuvo recall 0.102, menor que el de la 4, y la regla solo promueve una versión si detecta más fraudes que la que está en producción, no por ser la más nueva.
 
 **Respuesta 2:** la regresión logística muy regularizada tiene la mayor precisión de las tres. ¿Por qué la regla la rechazó? ¿Qué tendría que cambiar en la regla si la empresa decide que las falsas alarmas cuestan más que los fraudes no detectados?
 
@@ -89,11 +89,11 @@ Porque la regla solo compara el recall: con precisión 0.667 acierta casi siempr
 
 **Respuesta 3:** abre el modelo `fraude-pagos` en la interfaz de MLflow (puerto 5050, pestaña **Models**). Si dentro de un mes alguien pregunta por qué la versión 3 nunca llegó a producción, ¿dónde está la respuesta?
 
-En la propia versión 3, en el registro: sus etiquetas dicen `validacion: rechazada` y `comparada_con: 2`, y su corrida guarda las métricas (recall 0.102 contra 0.661 de la versión 2). No hace falta que nadie lo recuerde.
+En la propia versión rechazada (la 5 en mi registro): sus etiquetas dicen `validacion: rechazada` y `comparada_con: 4`, y su corrida guarda las métricas (recall 0.102 contra 0.661 de la versión 4). No hace falta que nadie lo recuerde.
 
 **Si terminas antes:** vuelve a correr `python ciclo_fraude.py`. ¿Cuántas versiones hay ahora, y cuál está en producción? ¿Es lo que esperabas?
 
-Hay 6 versiones y producción sigue en la 2. Las nuevas 4, 5 y 6 son los mismos tres modelos (semilla fija): la 4 (0.644) y la 6 (0.102) pierden, y la 5 empata con la 2 en 0.661, y la regla pide un recall estrictamente mayor. Es lo esperado, aunque muestra que el registro acumula versiones idénticas: cada corrida registra aunque no cambie nada.
+Hay 8 versiones (6 de las dos corridas completas) y producción sigue en la 4. Las nuevas 6, 7 y 8 son los mismos tres modelos (semilla fija): la 6 (0.644) y la 8 (0.102) pierden, y la 7 empata con la 4 en 0.661, y la regla pide un recall estrictamente mayor. Es lo esperado, aunque muestra que el registro acumula versiones idénticas: cada corrida registra aunque no cambie nada.
 
 ## Ejercicio 3: el registro de tu proyecto
 
