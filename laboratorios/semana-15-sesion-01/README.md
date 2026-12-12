@@ -16,11 +16,11 @@ A partir de la lectura previa:
 
 **¿En qué fases divide el artículo la vida de un modelo? ¿Qué dice sobre cuándo hay que retirarlo y qué hay que hacer al retirarlo?**
 
-_(tu respuesta)_
+En diseño y desarrollo, validación, despliegue, monitoreo y mantenimiento, y retiro. Un modelo se retira cuando queda obsoleto (su desempeño ya no alcanza o hay uno mejor que lo reemplaza) o cuando deja de cumplir una norma. Al retirarlo hay que planear la transición al reemplazo, avisar a quienes dependen de él, quitar sus dependencias y archivar el modelo, sus datos y su documentación, para poder auditar después las decisiones que tomó.
 
 **El artículo dice que un modelo se retira cuando queda obsoleto o deja de cumplir una norma. ¿Alcanza eso para decidir, un lunes cualquiera, si el modelo de tu proyecto se apaga?**
 
-_(tu respuesta)_
+No. "Obsoleto" y "deja de cumplir una norma" son razones, no reglas que se puedan aplicar un lunes. Para decidir hace falta escribirlas antes: qué métrica, con qué umbral, durante cuántos períodos seguidos, en qué grupos, quién decide, quién se entera y qué reemplaza al modelo mientras tanto.
 
 ## Pregunta de apertura
 
@@ -38,15 +38,15 @@ python criterio_retirada.py
 
 **Respuesta 1 (TODO 1 y 2):** el 47% de los pasajeros pagó más de 20% sobre lo estimado en la semana del 16 de noviembre. ¿Apagarías el modelo esa misma semana, o esperarías a la siguiente? ¿Qué pierdes en cada caso?
 
-_(tu respuesta)_
+Esperaría a la siguiente, como dice el criterio: una sola semana mala puede ser ruido, y apagar el modelo deja a los pasajeros sin estimado. Lo que pierdo esperando: otra semana en que casi la mitad de los pasajeros (46% de 239 viajes, unos 110) paga más de 20% sobre lo estimado. Lo que pierdo apagando esa misma semana: el estimado de todos los viajes, también el de los de tarifa fija, que seguían bien, y el riesgo de apagar por una semana rara. La semana del 16 ya dispara `ajustar`, así que el reentrenamiento empieza sin esperar.
 
 **Respuesta 2 (TODO 3):** antes del aumento del 16 de noviembre, el modelo parecía funcionar: solo 4.4% de los pasajeros pagaba más de 20% sobre lo estimado. ¿Crees que eso vale igual para todas las zonas de origen? ¿Cuál esperas que esté peor, y por qué?
 
-_(tu respuesta)_
+No: un 4.4% del total puede esconder zonas mucho peores. Esperaba que estuviera peor una zona con pocos viajes en el entrenamiento, donde el modelo aprendió menos. Salió Harlem: 10.3% de sus pasajeros pagó más de 20% sobre lo estimado, más del doble del total, con 39 viajes.
 
 **Respuesta 3 (TODO 4):** la tabla final dice `ajustar` en la semana del 16 y `retirar` en la del 23. ¿Qué tiene que pasar el día que el script dice `retirar`? ¿Qué ve el pasajero en la app a partir de ese momento?
 
-_(tu respuesta)_
+Ese día el servicio deja de usar el modelo y pasa a la alternativa acordada (la línea base o una regla simple con la tarifa del taxímetro), se avisa a producto, operaciones y atención al cliente, se registra la decisión con los números que la dispararon, y el modelo no vuelve hasta que una versión reentrenada con viajes posteriores al 16 de noviembre pase la validación. El pasajero deja de ver el estimado del modelo: ve el de la regla de respaldo, o un rango con el aviso de que la tarifa final la marca el taxímetro.
 
 ## Durante el ConcepTest
 
@@ -68,19 +68,19 @@ Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). Los p
 
 **Respuesta 1:** ¿qué decisión te dio la semana del 23 de noviembre? ¿Por qué el script no la juzga todavía, si su recall ya está calculado?
 
-_(tu respuesta)_
+`esperar`. Su recall (0.394) y su costo (1717 dólares) están calculados con los contracargos que llegaron hasta hoy, pero la semana todavía no es madura: sus fraudes se pueden confirmar hasta el 20 de diciembre. Con fraudes que faltan, el recall y el costo no son los definitivos, y juzgarla ahora sería decidir con números que van a cambiar.
 
 **Respuesta 2:** ¿qué origen de tarjeta te salió para revisar? Ponlo en la unidad de quien paga: de cada 100 compras legítimas de ese grupo, ¿a cuántas el sistema las manda a revisión? ¿Y en el total?
 
-_(tu respuesta)_
+Las tarjetas extranjeras. De cada 100 compras legítimas con tarjeta extranjera, el sistema manda unas 10 a revisión (9.8%, con 244 pagos); en el total, unas 3.5 de cada 100 (con tarjeta nacional, 2.9). A un cliente extranjero lo frenan tres veces más que a uno nacional sin haber hecho nada.
 
 **Respuesta 3:** ese grupo aparece en las semanas en que el modelo funcionaba bien: el recall era 0.77 y 0.74. ¿Ajustar, retirar o seguir igual? ¿Quién tendría que decidirlo, y qué necesita saber?
 
-_(tu respuesta)_
+Ajustar, no retirar: el modelo en total funcionaba, pero le traslada el costo de sus errores a un grupo. Lo ajustaría revisando el umbral o las features que pesan sobre las tarjetas extranjeras, y midiendo cuántos fraudes reales hay en ese grupo. Lo tendrían que decidir el responsable de riesgo y el de negocio, con cumplimiento o legal, porque puede ser un trato desigual por nacionalidad. Necesitan saber cuánto cuesta una falsa alarma para un extranjero (un pago bloqueado lejos de su banco), cuántos fraudes evita el modelo en ese grupo y cuánto costaría el ajuste.
 
 **Si terminas antes:** cambia `HOY` a `"2026-12-21"` y corre de nuevo. ¿Qué cambia en la semana del 23, y por qué una semana de espera cambió la decisión?
 
-_(tu respuesta)_
+Al 21 de diciembre la semana del 23 ya es madura: llegaron más contracargos (de 66 a 82 fraudes), el recall queda en 0.402 y el costo sube a 2056 dólares, por encima del doble de una semana normal (1734). Con la semana del 16 también sobre ese umbral, son dos semanas seguidas y la decisión pasa a `retirar`. Una semana de espera no cambió el modelo: completó los fraudes, y con ellos el costo real.
 
 ## Ejercicio 3: el criterio de retirada de tu proyecto
 
