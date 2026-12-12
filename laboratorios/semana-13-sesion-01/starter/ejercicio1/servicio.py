@@ -57,8 +57,7 @@ def salud():
 def predecir(viaje: Viaje):
     datos = agregar_features(pd.DataFrame([viaje.model_dump()]))
     tarifa = modelo.predict(datos[NUMERICAS + YA_LISTAS + CATEGORICAS])[0]
-    # TODO 4: agrega a la respuesta "version_modelo", con version_servida: quien
-    # reciba una tarifa tiene que poder saber que modelo la calculo.
+    
     return {
         "tarifa_estimada": round(float(tarifa), 2), 
         'version_modelo': version_servida
